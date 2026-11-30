@@ -188,6 +188,8 @@ p { line-height: 1.65; margin: 0 0 14px; }
 }
 
 .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+/* odd number of boxes: the last one takes the whole row */
+.feature-grid div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .feature-grid div {
   padding: 14px;
   border-radius: 14px;
