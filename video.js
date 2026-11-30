@@ -43,6 +43,16 @@ async function start() {
     .filter((c) => CLIP_RANGES[c.name])
     .map((c) => ({ ...c, t0: CLIP_RANGES[c.name][0], t1: CLIP_RANGES[c.name][1] }));
 
+  // ---------- which frame set: sharp 2x (frames/hd/) or light 832px (frames/) ----------
+  // The video is drawn about as wide as the screen (1.75x the width on portrait phones).
+  // Use the sharp set when that is clearly wider than 832 device pixels and the
+  // connection is not flagged as slow / data-saving.
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const drawnWidth = window.innerWidth * dpr * (window.innerWidth / window.innerHeight < 0.8 ? 1.75 : 1);
+  const conn = navigator.connection || {};
+  const slow = conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '');
+  const frameDir = manifest.hd && drawnWidth > 1000 && !slow ? `frames/${manifest.hd.dir}/` : 'frames/';
+
   // ---------- preload: coarse pass first (every 8th frame), then the rest ----------
   const order = [];
   for (let step of [8, 4, 2, 1]) {
@@ -54,7 +64,7 @@ async function start() {
     img.decoding = 'async';
     img.onload = () => { frames[i] = img; loaded[i] = 1; needsDraw = true; resolve(); };
     img.onerror = () => resolve();
-    img.src = `frames/f${String(i).padStart(4, '0')}.webp${manifest.version ? '?v=' + manifest.version : ''}`;
+    img.src = `${frameDir}f${String(i).padStart(4, '0')}.webp${manifest.version ? '?v=' + manifest.version : ''}`;
   });
   (async () => {
     const PARALLEL = 6;

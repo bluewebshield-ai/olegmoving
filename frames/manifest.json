@@ -1,7 +1,7 @@
 {
   "width": 832,
   "height": 480,
-  "version": 1795980681,
+  "version": 1796059602,
   "clips": [
     {
       "name": "load",
@@ -19,5 +19,10 @@
       "count": 81
     }
   ],
-  "total": 243
+  "total": 243,
+  "hd": {
+    "dir": "hd",
+    "width": 1664,
+    "height": 960
+  }
 }
