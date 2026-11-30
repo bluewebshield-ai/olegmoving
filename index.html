@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="luxe-navy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>אולג הובלות | הובלות ואריזה</title>
+  <meta name="description" content="אולג הובלות – הובלות דירות ומשרדים, אריזה מקצועית ומחיר סגור מראש. קבלו הצעת מחיר תוך דקות." />
+  <meta name="theme-color" content="#0a1322" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <!-- Navy & gold design (overrides the base look in style.css) -->
+  <link rel="stylesheet" href="themes.css?v=5" />
+  <link rel="icon" href="logo-icon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="video-grade" aria-hidden="true"></div>
+  <div class="scene-shade" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-truck">🚚</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <header class="topbar">
+    <a href="#top" class="brand" aria-label="אולג הובלות – חזרה לראש העמוד">
+      <img class="brand-mark" src="logo-icon.svg?v=2" width="44" height="44" alt="" />
+      <span class="brand-name">אולג הובלות</span>
+    </a>
+    <nav class="topnav" aria-label="ניווט ראשי">
+      <a href="#pack">אריזה</a>
+      <a href="#drive">ההובלה</a>
+      <a href="#services">שירותים</a>
+    </nav>
+    <a class="btn btn-small" href="#quote">הצעת מחיר</a>
+  </header>
+
+  <main id="top">
+    <!-- 0 · Hero -->
+    <section class="panel hero" data-step>
+      <div class="card card-hero">
+        <p class="eyebrow">הובלות דירות ומשרדים · אריזה מקצועית</p>
+        <h1>מעבירים לכם את&nbsp;הבית.<br /><span class="accent">לא את&nbsp;הלחץ.</span></h1>
+        <p class="lead">צוות קבוע, ציוד מגן לכל פריט ומחיר סגור מראש, בלי הפתעות ביום ההובלה.</p>
+        <div class="cta-row">
+          <a class="btn" href="#quote">קבלו הצעת מחיר</a>
+          <a class="btn btn-ghost" href="tel:+972528512977">052-851-2977</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#pack" aria-label="גללו למטה">
+        <span>גללו ותראו אותנו בפעולה</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- 1 · Packing -->
+    <section class="panel pack" id="pack" data-step>
+      <div class="card card-side">
+        <p class="eyebrow">שלב 1</p>
+        <h2>אורזים, מגינים, מעמיסים.</h2>
+        <p>כל קרטון ממוספר, כל רהיט עטוף, וכל פריט שביר מקבל יחס של אוצר.</p>
+        <ul class="ticks">
+          <li>חומרי אריזה כלולים במחיר</li>
+          <li>פירוק והרכבה של רהיטים</li>
+          <li>עטיפת בועות ושמיכות מגן</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 · Driving -->
+    <section class="panel drive" id="drive" data-step>
+      <div class="card card-side card-left">
+        <p class="eyebrow">שלב 2</p>
+        <h2>בדרך ליעד, בזמן ובבטחה.</h2>
+        <p>משאיות מאובזרות עם מעלון וריצוף רך, נהגים מנוסים ומעקב בזמן אמת.</p>
+        <div class="feature-grid">
+          <div><strong>ביטוח מלא</strong><span>לכל תכולת ההובלה</span></div>
+          <div><strong>מחיר סגור</strong><span>מה שסגרנו זה מה שמשלמים</span></div>
+          <div><strong>עמידה בזמנים</strong><span>מגיעים בשעה שנקבעה</span></div>
+          <div><strong>מעקב חי</strong><span>יודעים איפה המשאית</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Services -->
+    <section class="panel services" id="services" data-step>
+      <div class="card card-wide">
+        <p class="eyebrow">שלב 3 · הגענו</p>
+        <h2>כל סוגי ההובלות, צוות אחד.</h2>
+        <div class="service-grid">
+          <article><span class="ico" aria-hidden="true">🏠</span><h3>הובלת דירות</h3><p>מסטודיו ועד וילה, כולל אריזה מלאה.</p></article>
+          <article><span class="ico" aria-hidden="true">🏢</span><h3>הובלת משרדים</h3><p>בסופ״ש או בלילה, בלי להשבית את העבודה.</p></article>
+          <article><span class="ico" aria-hidden="true">📦</span><h3>אריזה ופריקה</h3><p>אנחנו אורזים, אתם רק מגיעים לבית החדש.</p></article>
+          <article><span class="ico" aria-hidden="true">🎹</span><h3>פריטים מיוחדים</h3><p>פסנתרים, כספות ויצירות אמנות.</p></article>
+          <article><span class="ico" aria-hidden="true">🏗️</span><h3>מנוף והרמה</h3><p>לקומות גבוהות ופריטים שלא נכנסים במעלית.</p></article>
+          <article><span class="ico" aria-hidden="true">🔐</span><h3>אחסון</h3><p>מחסנים יבשים ומאובטחים לטווח קצר וארוך.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Quote form -->
+    <section class="panel quote" id="quote" data-step>
+      <div class="card card-form">
+        <p class="eyebrow">בלי התחייבות</p>
+        <h2>קבלו הצעת מחיר תוך דקות</h2>
+        <p class="muted">ממלאים כמה פרטים, ונציג חוזר אליכם עם מחיר סגור.</p>
+
+        <form id="quote-form" novalidate>
+          <div class="field">
+            <label for="f-name">שם מלא</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-phone">טלפון</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="f-from">מאיפה?</label>
+            <input id="f-from" name="from" type="text" placeholder="עיר / כתובת" required />
+          </div>
+          <div class="field">
+            <label for="f-to">לאן?</label>
+            <input id="f-to" name="to" type="text" placeholder="עיר / כתובת" required />
+          </div>
+          <div class="field">
+            <label for="f-date">תאריך מבוקש</label>
+            <input id="f-date" name="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="f-size">סוג ההובלה</label>
+            <select id="f-size" name="size">
+              <option>דירת 1–2 חדרים</option>
+              <option selected>דירת 3–4 חדרים</option>
+              <option>דירת 5 חדרים ומעלה / בית פרטי</option>
+              <option>משרד</option>
+              <option>פריט בודד</option>
+            </select>
+          </div>
+          <div class="field field-full checks">
+            <label class="check"><input type="checkbox" name="packing" /> <span>צריך גם שירות אריזה</span></label>
+            <label class="check"><input type="checkbox" name="crane" /> <span>ייתכן שיידרש מנוף</span></label>
+          </div>
+          <div class="field field-full">
+            <label for="f-notes">הערות (לא חובה)</label>
+            <textarea id="f-notes" name="notes" rows="3" placeholder="קומה, מעלית, פריטים מיוחדים…"></textarea>
+          </div>
+          <button class="btn btn-block field-full" type="submit">שלחו לי הצעת מחיר</button>
+          <p class="form-msg field-full" id="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> אולג הובלות · כל הזכויות שמורות</span>
+    <a href="tel:+972528512977">052-851-2977</a>
+  </footer>
+
+  <a class="fab" href="#quote" aria-label="הצעת מחיר">הצעת מחיר</a>
+
+  <script src="form.js"></script>
+  <script>
+    // Never leave the loader up if the 3D scene can't start (offline CDN, old device…)
+    setTimeout(function () { var l = document.getElementById('loader'); if (l) l.classList.add('done'); }, 6000);
+  </script>
+  <!-- Scroll video (frames/). Falls back to the 3D scene in main.js if no frames exist. -->
+  <script type="module" src="video.js?v=5"></script>
+</body>
+</html>

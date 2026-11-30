@@ -1,0 +1,23 @@
+{
+  "width": 832,
+  "height": 480,
+  "version": 1795980681,
+  "clips": [
+    {
+      "name": "load",
+      "start": 0,
+      "count": 81
+    },
+    {
+      "name": "drive",
+      "start": 81,
+      "count": 81
+    },
+    {
+      "name": "arrive",
+      "start": 162,
+      "count": 81
+    }
+  ],
+  "total": 243
+}
