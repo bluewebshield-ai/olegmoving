@@ -80,19 +80,20 @@
   var WHATSAPP = '972528512977'; // 052-851-2977, international format without + or leading 0
 
   function leadText(d) {
+    // Plain text only: emojis showed up as "?" boxes on some phones / WhatsApp versions.
     var lines = [
-      'שלום אולג, אשמח להצעת מחיר להובלה 🚚',
+      'שלום אולג, אשמח להצעת מחיר להובלה',
       '',
-      '👤 שם: ' + d.name.trim(),
-      '📞 טלפון: ' + d.phone.trim(),
-      '📍 מאיפה: ' + d.from.trim(),
-      '🏁 לאן: ' + d.to.trim(),
-      '📅 תאריך: ' + (d.date ? d.date.split('-').reverse().join('/') : 'גמיש'),
-      '🏠 סוג ההובלה: ' + d.size,
-      '📦 שירות אריזה: ' + (d.packing ? 'כן' : 'לא'),
-      '🏗️ ייתכן מנוף: ' + (d.crane ? 'כן' : 'לא'),
+      'שם: ' + d.name.trim(),
+      'טלפון: ' + d.phone.trim(),
+      'מאיפה: ' + d.from.trim(),
+      'לאן: ' + d.to.trim(),
+      'תאריך: ' + (d.date ? d.date.split('-').reverse().join('/') : 'גמיש'),
+      'סוג ההובלה: ' + d.size.replace('–', '-'),
+      'שירות אריזה: ' + (d.packing ? 'כן' : 'לא'),
+      'ייתכן מנוף: ' + (d.crane ? 'כן' : 'לא'),
     ];
-    if (d.notes && d.notes.trim()) lines.push('📝 הערות: ' + d.notes.trim());
+    if (d.notes && d.notes.trim()) lines.push('הערות: ' + d.notes.trim());
     return lines.join('\n');
   }
 })();
