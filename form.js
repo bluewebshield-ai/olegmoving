@@ -63,24 +63,36 @@
     }
 
     var data = Object.fromEntries(new FormData(form).entries());
-    sendLead(data).then(function () {
-      msg.className = 'form-msg field-full ok';
-      msg.textContent = 'תודה, ' + data.name.split(' ')[0] + '! קיבלנו את הפרטים ונחזור אליכם בהקדם.';
-      form.reset();
-    }).catch(function () {
-      msg.className = 'form-msg field-full err';
-      msg.textContent = 'משהו השתבש. נסו שוב או התקשרו אלינו.';
-    });
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(leadText(data));
+
+    msg.className = 'form-msg field-full ok';
+    msg.textContent = 'תודה, ' + data.name.trim().split(' ')[0] + '! נפתח וואטסאפ עם כל הפרטים, רק ללחוץ "שליחה".';
+    // Must run inside the submit handler (a user gesture) so phones don't block it.
+    // Same tab on phones (opens the WhatsApp app), new tab on desktop (WhatsApp Web).
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      window.location.href = url;
+    } else if (!window.open(url, '_blank', 'noopener')) {
+      window.location.href = url;
+    }
   });
 
-  /**
-   * TODO: connect to a real destination before going live, for example:
-   *  - a form service (Formspree / Getform): fetch('https://formspree.io/f/XXXX', { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
-   *  - your own backend / CRM endpoint
-   *  - WhatsApp: window.open('https://wa.me/972528512977?text=' + encodeURIComponent(...))
-   * Right now it only simulates a successful send.
-   */
-  function sendLead(data) {
-    return new Promise(function (resolve) { setTimeout(resolve, 400); });
+  // ---------- WhatsApp ----------
+  var WHATSAPP = '972528512977'; // 052-851-2977, international format without + or leading 0
+
+  function leadText(d) {
+    var lines = [
+      'שלום אולג, אשמח להצעת מחיר להובלה 🚚',
+      '',
+      '👤 שם: ' + d.name.trim(),
+      '📞 טלפון: ' + d.phone.trim(),
+      '📍 מאיפה: ' + d.from.trim(),
+      '🏁 לאן: ' + d.to.trim(),
+      '📅 תאריך: ' + (d.date ? d.date.split('-').reverse().join('/') : 'גמיש'),
+      '🏠 סוג ההובלה: ' + d.size,
+      '📦 שירות אריזה: ' + (d.packing ? 'כן' : 'לא'),
+      '🏗️ ייתכן מנוף: ' + (d.crane ? 'כן' : 'לא'),
+    ];
+    if (d.notes && d.notes.trim()) lines.push('📝 הערות: ' + d.notes.trim());
+    return lines.join('\n');
   }
 })();

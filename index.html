@@ -115,7 +115,7 @@
       <div class="card card-form">
         <p class="eyebrow">בלי התחייבות</p>
         <h2>קבלו הצעת מחיר תוך דקות</h2>
-        <p class="muted">ממלאים כמה פרטים, ונציג חוזר אליכם עם מחיר סגור.</p>
+        <p class="muted">ממלאים כמה פרטים, והם נשלחים אלינו בוואטסאפ. נחזור אליכם עם מחיר סגור.</p>
 
         <form id="quote-form" novalidate>
           <div class="field">
@@ -156,7 +156,7 @@
             <label for="f-notes">הערות (לא חובה)</label>
             <textarea id="f-notes" name="notes" rows="3" placeholder="קומה, מעלית, פריטים מיוחדים…"></textarea>
           </div>
-          <button class="btn btn-block field-full" type="submit">שלחו לי הצעת מחיר</button>
+          <button class="btn btn-block field-full" type="submit">שלחו בוואטסאפ</button>
           <p class="form-msg field-full" id="form-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -170,7 +170,7 @@
 
   <a class="fab" href="#quote" aria-label="הצעת מחיר">הצעת מחיר</a>
 
-  <script src="form.js"></script>
+  <script src="form.js?v=2"></script>
   <script>
     // Never leave the loader up if the 3D scene can't start (offline CDN, old device…)
     setTimeout(function () { var l = document.getElementById('loader'); if (l) l.classList.add('done'); }, 6000);
