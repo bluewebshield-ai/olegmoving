@@ -200,7 +200,7 @@ function main() {
     ctx.fillText('אולג הובלות', w / 2, h * 0.3);
     ctx.fillStyle = '#4a5568';
     ctx.font = '500 44px Heebo, Arial, sans-serif';
-    ctx.fillText('הובלת דירות ומשרדים · אריזה · אחסון', w / 2, h * 0.43);
+    ctx.fillText('הובלת דירות ומשרדים · אריזה', w / 2, h * 0.43);
     ctx.direction = 'ltr';
     ctx.fillStyle = '#ffffff';
     ctx.font = '800 54px Heebo, Arial, sans-serif';
