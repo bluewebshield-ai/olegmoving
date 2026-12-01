@@ -199,7 +199,7 @@ p { line-height: 1.65; margin: 0 0 14px; }
 .feature-grid strong { display: block; font-size: 17px; margin-bottom: 4px; color: var(--orange-2); }
 .feature-grid span { font-size: 14px; color: var(--ink-dim); }
 
-.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
 .service-grid article {
   padding: 18px;
   border-radius: 16px;
@@ -377,3 +377,7 @@ p { line-height: 1.65; margin: 0 0 14px; }
       linear-gradient(0deg, rgba(10, 16, 26, 0.75) 0%, rgba(10, 16, 26, 0) 55%);
   }
 }
+
+/* quote form: optional-field hint and the direct call button */
+.field .opt { font-weight: 400; font-size: 0.85em; opacity: 0.6; }
+.btn-call { margin-top: -4px; text-align: center; }

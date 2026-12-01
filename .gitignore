@@ -1,2 +1,5 @@
 # exported mp4 copies of the scroll video (the site plays frames/ instead)
 video/
+
+# local agent state
+.omc/

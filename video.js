@@ -19,8 +19,8 @@ const smooth = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x *
 
 const CLIP_RANGES = { load: [0, 2], drive: [2, 3], arrive: [3, 4] };
 const FADE = 0.12; // crossfade half-width (in t units) between clips
-const BG = '#0a1322';                 // page background (navy theme)
-const BG_CLEAR = 'rgba(10, 19, 34, 0)';
+const BG = '#eef0fb';                 // page background (MEGA card theme)
+const BG_CLEAR = 'rgba(238, 240, 251, 0)';
 
 start().catch((err) => {
   console.warn('Scroll video unavailable, using 3D scene instead:', err.message);

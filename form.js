@@ -10,7 +10,8 @@
   if (fab && quote) {
     var updateFab = function () {
       var r = quote.getBoundingClientRect();
-      var formVisible = r.top < window.innerHeight * 0.85;
+      // hidden while the form itself is on screen; back once it has scrolled out of view
+      var formVisible = r.top < window.innerHeight * 0.85 && r.bottom > window.innerHeight * 0.15;
       var onHero = window.scrollY < window.innerHeight * 0.6;
       fab.classList.toggle('hide', formVisible || onHero);
     };
@@ -23,9 +24,6 @@
   var form = document.getElementById('quote-form');
   var msg = document.getElementById('form-msg');
   if (!form) return;
-
-  var dateInput = document.getElementById('f-date');
-  if (dateInput) dateInput.min = new Date().toISOString().slice(0, 10);
 
   function setInvalid(input, bad) {
     input.closest('.field').classList.toggle('invalid', bad);
@@ -40,24 +38,15 @@
     e.preventDefault();
     var firstBad = null;
 
-    ['f-name', 'f-from', 'f-to'].forEach(function (id) {
-      var el = document.getElementById(id);
-      var bad = el.value.trim().length < 2;
-      setInvalid(el, bad);
-      if (bad && !firstBad) firstBad = el;
-    });
-
-    var phone = document.getElementById('f-phone');
-    var digits = phone.value.replace(/[\s\-()]/g, '').replace(/^\+972/, '0');
-    var phoneBad = !/^0\d{8,9}$/.test(digits);
-    setInvalid(phone, phoneBad);
-    if (phoneBad && !firstBad) firstBad = phone;
+    // only the name is required: the WhatsApp message itself carries the customer's number
+    var nameEl = document.getElementById('f-name');
+    var nameBad = nameEl.value.trim().length < 2;
+    setInvalid(nameEl, nameBad);
+    if (nameBad) firstBad = nameEl;
 
     if (firstBad) {
       msg.className = 'form-msg field-full err';
-      msg.textContent = phoneBad && firstBad === phone
-        ? 'נא להזין מספר טלפון תקין'
-        : 'נא למלא את השדות המסומנים';
+      msg.textContent = 'נא למלא שם';
       firstBad.focus();
       return;
     }
@@ -81,19 +70,14 @@
 
   function leadText(d) {
     // Plain text only: emojis showed up as "?" boxes on some phones / WhatsApp versions.
-    var lines = [
-      'שלום אולג, אשמח להצעת מחיר להובלה',
-      '',
-      'שם: ' + d.name.trim(),
-      'טלפון: ' + d.phone.trim(),
-      'מאיפה: ' + d.from.trim(),
-      'לאן: ' + d.to.trim(),
-      'תאריך: ' + (d.date ? d.date.split('-').reverse().join('/') : 'גמיש'),
-      'סוג ההובלה: ' + d.size.replace('–', '-'),
-      'שירות אריזה: ' + (d.packing ? 'כן' : 'לא'),
-      'ייתכן מנוף: ' + (d.crane ? 'כן' : 'לא'),
-    ];
-    if (d.notes && d.notes.trim()) lines.push('הערות: ' + d.notes.trim());
+    // Only the fields the customer actually filled in.
+    var lines = ['שלום, אשמח להצעת מחיר להובלה', '', 'שם: ' + d.name.trim()];
+    var opt = [['מה מובילים', d.size], ['מאיפה', d.from], ['לאן', d.to]];
+    opt.forEach(function (o) {
+      var v = (o[1] || '').trim();
+      if (v) lines.push(o[0] + ': ' + v.replace('–', '-'));
+    });
     return lines.join('\n');
   }
+
 })();

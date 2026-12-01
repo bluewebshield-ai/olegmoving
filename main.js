@@ -197,7 +197,7 @@ function main() {
     ctx.direction = 'rtl';
     ctx.fillStyle = '#0e1a2b';
     ctx.font = '900 132px Heebo, Arial, sans-serif';
-    ctx.fillText('אולג הובלות', w / 2, h * 0.3);
+    ctx.fillText('הובלות מגה', w / 2, h * 0.3);
     ctx.fillStyle = '#4a5568';
     ctx.font = '500 44px Heebo, Arial, sans-serif';
     ctx.fillText('הובלת דירות ומשרדים · אריזה', w / 2, h * 0.43);
